@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Додо Ньюс</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav>
+        <div class="nav-brand">
+            <i class="fas fa-pizza-slice"></i>
+            <a href="{% url 'index' %}">Додо Ньюс Псков</a>
+        </div>
+        <div class="nav-links">
+            <a href="{% url 'index' %}">Главная</a>
+            <a href="{% url 'news_list' %}">Новости</a>
+            <a href="{% url 'contacts' %}">Контакты</a>
+        </div>
+        <div class="user-panel">
+            {% if user.is_authenticated %}
+                <span><i class="fas fa-user"></i> {{ user.username }}</span>
+                {% if user.is_superuser %}
+                    <a href="/admin/"><i class="fas fa-cog"></i> Админка</a>
+                {% endif %}
+                <a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i> Выход</a>
+            {% else %}
+                <a href="{% url 'login' %}"><i class="fas fa-sign-in-alt"></i> Вход</a>
+                <a href="{% url 'register' %}"><i class="fas fa-user-plus"></i> Регистрация</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

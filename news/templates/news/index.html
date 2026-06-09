@@ -1,0 +1,20 @@
+{% extends 'news/base.html' %}
+
+{% block content %}
+<h1>🍕 Добро пожаловать в Додо Ньюс Псков!</h1>
+<p>Самые свежие новости из мира пиццы и не только 🍕</p>
+
+<h2>📰 Последние новости</h2>
+{% for item in latest_news %}
+    <div class="news-preview">
+        <h3><a href="{% url 'news_detail' item.pk %}">{{ item.title }}</a></h3>
+        <small>📅 {{ item.date|date:"d.m.Y H:i" }} | ✍️ {{ item.author.username }}</small>
+        <p>{{ item.content|truncatewords:30 }}</p>
+        {% if item.image %}
+            <img src="{{ item.image.url }}" alt="{{ item.title }}" width="200">
+        {% endif %}
+    </div>
+{% empty %}
+    <p>Новостей пока нет. Зайдите в админку и добавьте первую новость!</p>
+{% endfor %}
+{% endblock %}

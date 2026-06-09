@@ -1,0 +1,29 @@
+{% extends 'news/base.html' %}
+
+{% block content %}
+<h1>📰 Все новости</h1>
+
+<form method="GET" class="filter-form">
+    <input type="text" name="search" placeholder="🔍 Поиск по названию" value="{{ search }}">
+
+    <select name="sort">
+        <option value="newest" {% if sort == 'newest' %}selected{% endif %}>📅 Сначала новые</option>
+        <option value="oldest" {% if sort == 'oldest' %}selected{% endif %}>📅 Сначала старые</option>
+    </select>
+
+    <button type="submit">🔍 Найти</button>
+    <a href="{% url 'news_list' %}" class="reset-btn">♻️ Сбросить</a>
+</form>
+
+<div class="news-count">📊 Найдено: {{ news_list|length }} новостей</div>
+
+{% for item in news_list %}
+    <div class="news-preview">
+        <h3><a href="{% url 'news_detail' item.pk %}">{{ item.title }}</a></h3>
+        <small>📅 {{ item.date|date:"d.m.Y H:i" }} | ✍️ {{ item.author.username }}</small>
+        <p>{{ item.content|truncatewords:30 }}</p>
+    </div>
+{% empty %}
+    <div class="no-news">😢 Новостей не найдено</div>
+{% endfor %}
+{% endblock %}
